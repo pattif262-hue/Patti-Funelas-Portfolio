@@ -1,0 +1,357 @@
+import React from "react";
+import { motion } from "framer-motion";
+import { Mail, MapPin, Phone, ExternalLink, Linkedin, Award, CheckCircle2, Briefcase, Wrench, Layers, Globe } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+
+// ---------
+// Light, clean, single-page professional portfolio
+// Tech stack: React + Tailwind + shadcn/ui + framer-motion + lucide-react
+// ---------
+
+const Section = ({ id, title, subtitle, children }) => (
+  <section id={id} className="scroll-mt-24 py-14 md:py-20">
+    <div className="max-w-6xl mx-auto px-4">
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.5 }}
+        className="mb-8"
+      >
+        <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-gray-900">{title}</h2>
+        {subtitle && (
+          <p className="mt-2 text-gray-600 max-w-2xl">{subtitle}</p>
+        )}
+      </motion.div>
+      {children}
+    </div>
+  </section>
+);
+
+const NavLink = ({ href, children }) => (
+  <a href={href} className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">
+    {children}
+  </a>
+);
+
+export default function Portfolio() {
+  return (
+    <div className="min-h-screen bg-white text-gray-900">
+      {/* Top Nav */}
+      <header className="sticky top-0 z-40 w-full border-b bg-white/80 backdrop-blur">
+        <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+          <a href="#home" className="flex items-center gap-3">
+            <div className="h-9 w-9 rounded-2xl bg-gray-900 text-white grid place-items-center text-sm font-semibold">PF</div>
+            <span className="font-semibold">Patti Funelas</span>
+          </a>
+          <nav className="hidden md:flex gap-6">
+            <NavLink href="#about">About</NavLink>
+            <NavLink href="#skills">Skills</NavLink>
+            <NavLink href="#experience">Experience</NavLink>
+            <NavLink href="#achievements">Achievements</NavLink>
+            <NavLink href="#education">Education</NavLink>
+            <NavLink href="#contact">Contact</NavLink>
+          </nav>
+          <div className="flex items-center gap-2">
+            <Button asChild className="rounded-2xl">
+              <a href="#contact"><Mail className="mr-2 h-4 w-4"/>Contact</a>
+            </Button>
+          </div>
+        </div>
+      </header>
+
+      {/* Hero */}
+      <section id="home" className="relative overflow-hidden">
+        <div className="absolute inset-0 pointer-events-none" aria-hidden>
+          <div className="absolute -top-32 -right-32 h-80 w-80 rounded-full bg-gradient-to-br from-gray-100 to-white"/>
+          <div className="absolute -bottom-32 -left-32 h-80 w-80 rounded-full bg-gradient-to-tr from-gray-100 to-white"/>
+        </div>
+        <div className="max-w-6xl mx-auto px-4 py-20 md:py-28">
+          <div className="grid md:grid-cols-2 items-center gap-10">
+            <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+              <p className="text-sm uppercase tracking-widest text-gray-500">Customer Experience • Quality • Trust & Safety</p>
+              <h1 className="mt-3 text-4xl md:text-5xl font-bold leading-tight">Customer Service & QA Specialist</h1>
+              <p className="mt-4 text-gray-600 leading-relaxed max-w-xl">
+                7+ years in customer service, quality analysis, content moderation, fraud review, and email support. I optimize workflows, elevate CSAT, and uphold platform safety—while thriving in remote, independent setups.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Badge className="rounded-xl" variant="secondary">WFH-ready (4+ yrs)</Badge>
+                <Badge className="rounded-xl" variant="secondary">Process improvement: up to 25%</Badge>
+                <Badge className="rounded-xl" variant="secondary">Escalations & QA</Badge>
+              </div>
+              <div className="mt-8 flex gap-3">
+                <Button asChild className="rounded-2xl">
+                  <a href="#experience"><Briefcase className="mr-2 h-4 w-4"/>View Experience</a>
+                </Button>
+                <Button variant="outline" asChild className="rounded-2xl">
+                  <a href="#contact"><Linkedin className="mr-2 h-4 w-4"/>Connect</a>
+                </Button>
+              </div>
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.98 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="relative"
+            >
+              <Card className="rounded-3xl shadow-sm">
+                <CardContent className="p-6">
+                  <div className="aspect-[4/3] w-full rounded-2xl bg-gradient-to-br from-gray-50 to-white grid place-items-center border">
+                    <div className="text-center">
+                      <div className="mx-auto h-20 w-20 rounded-2xl bg-gray-900 text-white grid place-items-center text-xl font-bold">PF</div>
+                      <p className="mt-4 text-sm text-gray-500">Philippines • Open to global remote roles</p>
+                      <div className="mt-2 inline-flex items-center gap-2 text-gray-600 text-sm">
+                        <MapPin className="h-4 w-4"/> Gubat, Sorsogon (PH)
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* About */}
+      <Section id="about" title="About Me" subtitle="Empathetic problem-solver with a quality-first mindset and a bias for action.">
+        <div className="grid md:grid-cols-3 gap-6">
+          <Card className="rounded-3xl">
+            <CardHeader>
+              <CardTitle className="text-base">Who I Am</CardTitle>
+            </CardHeader>
+            <CardContent className="text-sm text-gray-600">
+              I’ve worked across customer service channels (email/voice), quality assurance, content moderation, and fraud analysis. I love building repeatable processes, mentoring teammates, and turning feedback into measurable improvements.
+            </CardContent>
+          </Card>
+          <Card className="rounded-3xl">
+            <CardHeader>
+              <CardTitle className="text-base">How I Work</CardTitle>
+            </CardHeader>
+            <CardContent className="text-sm text-gray-600">
+              Comfortable in 100% remote environments with reliable power and internet backups. I’m self-directed, organized, and proactive—used to meeting SLAs and exceeding KPIs.
+            </CardContent>
+          </Card>
+          <Card className="rounded-3xl">
+            <CardHeader>
+              <CardTitle className="text-base">Impact</CardTitle>
+            </CardHeader>
+            <CardContent className="text-sm text-gray-600">
+              Reduced handling errors and streamlined workflows (up to 25% faster) while maintaining high CSAT. Helped strengthen Trust & Safety with fair, policy-aligned decisions.
+            </CardContent>
+          </Card>
+        </div>
+      </Section>
+
+      {/* Skills & Tools */}
+      <Section id="skills" title="Skills & Tools" subtitle="Core strengths and platforms I use regularly">
+        <div className="grid md:grid-cols-2 gap-6">
+          <Card className="rounded-3xl">
+            <CardHeader>
+              <CardTitle className="text-base flex items-center gap-2"><Wrench className="h-4 w-4"/> Core Skills</CardTitle>
+            </CardHeader>
+            <CardContent className="flex flex-wrap gap-2">
+              {[
+                "Customer Support (Email/Voice)",
+                "Quality Analysis & Audits",
+                "Content Moderation",
+                "Fraud Review / Risk Signals",
+                "Escalation Handling",
+                "Process Documentation (SOPs)",
+                "KPI/OKR Reporting",
+                "Coaching & Feedback",
+                "Remote Work & Time Management",
+              ].map((s) => (
+                <Badge key={s} variant="secondary" className="rounded-xl">{s}</Badge>
+              ))}
+            </CardContent>
+          </Card>
+
+          <Card className="rounded-3xl">
+            <CardHeader>
+              <CardTitle className="text-base flex items-center gap-2"><Layers className="h-4 w-4"/> Tools & Platforms</CardTitle>
+            </CardHeader>
+            <CardContent className="flex flex-wrap gap-2">
+              {[
+                "Zendesk",
+                "inContact / NICE CXone",
+                "Amazon Web Services (AWS)",
+                "GSuite / Google Workspace",
+                "MS Office",
+                "Slack",
+                "Confluence / Notion",
+                "Jira / Trello",
+                "CRM & Ticketing Systems",
+              ].map((t) => (
+                <Badge key={t} variant="outline" className="rounded-xl">{t}</Badge>
+              ))}
+            </CardContent>
+          </Card>
+        </div>
+      </Section>
+
+      {/* Experience */}
+      <Section id="experience" title="Experience" subtitle="Selected roles and impact highlights">
+        <div className="grid md:grid-cols-2 gap-6">
+          {[
+            {
+              role: "Quality Analyst",
+              org: "Global CX Team (BPO / Platform)",
+              time: "2 years",
+              points: [
+                "Audited tickets/calls; coached agents leading to error reduction and higher CSAT.",
+                "Built QA rubrics and feedback loops; decreased repeat contacts by 12%.",
+                "Partnered with leads to align QA findings with SOP updates.",
+              ],
+            },
+            {
+              role: "Content Moderator / Trust & Safety Analyst",
+              org: "International Dating & Social Platform",
+              time: "2+ years",
+              points: [
+                "Reviewed UGC for policy compliance, safety, and fraud indicators.",
+                "Handled edge cases & escalations with clear rationales and documentation.",
+                "Tracked patterns to recommend keyword/rule updates.",
+              ],
+            },
+            {
+              role: "Email Support Specialist",
+              org: "E-commerce / Marketplace",
+              time: "2+ years",
+              points: [
+                "Resolved inquiries (billing, orders, returns) within SLA via Zendesk.",
+                "Wrote macros and mini-SOPs to standardize responses and reduce AHT.",
+                "Maintained high-quality written communication and empathy scores.",
+              ],
+            },
+            {
+              role: "Escalation & Fraud Analyst",
+              org: "CX Operations",
+              time: "1+ year",
+              points: [
+                "Investigated high-risk cases; synthesized findings for leadership decisions.",
+                "Collaborated with payments/vendor teams on dispute resolution.",
+                "Presented weekly trend reports with actionable recommendations.",
+              ],
+            },
+          ].map((job, i) => (
+            <Card key={i} className="rounded-3xl">
+              <CardHeader>
+                <CardTitle className="text-base flex items-center justify-between">
+                  <span className="font-semibold">{job.role}</span>
+                  <span className="text-sm text-gray-500">{job.time}</span>
+                </CardTitle>
+                <p className="text-sm text-gray-600">{job.org}</p>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-2 text-sm text-gray-700">
+                  {job.points.map((p, idx) => (
+                    <li key={idx} className="flex items-start gap-2">
+                      <CheckCircle2 className="h-4 w-4 mt-0.5"/>
+                      <span>{p}</span>
+                    </li>
+                  ))}
+                </ul>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </Section>
+
+      {/* Achievements */}
+      <Section id="achievements" title="Selected Achievements" subtitle="Outcomes I’m proud of">
+        <div className="grid md:grid-cols-3 gap-6">
+          {[
+            { label: "Process Improvement", value: "up to 25%", desc: "Streamlined workflows via SOPs/macros" },
+            { label: "CSAT Impact", value: "+", desc: "Raised satisfaction through empathy + QA coaching" },
+            { label: "Trust & Safety", value: "Stronger", desc: "Balanced enforcement with fairness & clarity" },
+          ].map((a, i) => (
+            <Card key={i} className="rounded-3xl">
+              <CardHeader>
+                <CardTitle className="text-base flex items-center gap-2"><Award className="h-4 w-4"/> {a.label}</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-3xl font-bold tracking-tight">{a.value}</p>
+                <p className="mt-1 text-sm text-gray-600">{a.desc}</p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </Section>
+
+      {/* Education */}
+      <Section id="education" title="Education & Certifications" subtitle="Foundations that support my work">
+        <div className="grid md:grid-cols-2 gap-6">
+          <Card className="rounded-3xl">
+            <CardHeader>
+              <CardTitle className="text-base">Diploma in Midwifery</CardTitle>
+            </CardHeader>
+            <CardContent className="text-sm text-gray-600">
+              2-year diploma; relevant understanding of healthcare contexts, patient-centric communication, and documentation discipline.
+            </CardContent>
+          </Card>
+          <Card className="rounded-3xl">
+            <CardHeader>
+              <CardTitle className="text-base flex items-center gap-2"><Globe className="h-4 w-4"/> Additional Training</CardTitle>
+            </CardHeader>
+            <CardContent className="text-sm text-gray-600">
+              Ongoing professional development in QA frameworks, Trust & Safety policies, data privacy, and CX tooling. (Add specific certificates here.)
+            </CardContent>
+          </Card>
+        </div>
+      </Section>
+
+      {/* Contact */}
+      <Section id="contact" title="Contact" subtitle="Let’s talk about how I can help your team succeed">
+        <div className="grid md:grid-cols-3 gap-6">
+          <Card className="rounded-3xl">
+            <CardHeader>
+              <CardTitle className="text-base">Email</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <a href="mailto:hello@example.com" className="inline-flex items-center gap-2 text-gray-700 hover:underline">
+                <Mail className="h-4 w-4"/> hello@example.com
+              </a>
+            </CardContent>
+          </Card>
+          <Card className="rounded-3xl">
+            <CardHeader>
+              <CardTitle className="text-base">Phone</CardTitle>
+            </CardHeader>
+            <CardContent className="text-gray-700">
+              <div className="inline-flex items-center gap-2"><Phone className="h-4 w-4"/> +63 XXX XXX XXXX</div>
+            </CardContent>
+          </Card>
+          <Card className="rounded-3xl">
+            <CardHeader>
+              <CardTitle className="text-base">LinkedIn</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <a href="#" className="inline-flex items-center gap-2 text-gray-700 hover:underline">
+                <Linkedin className="h-4 w-4"/> linkedin.com/in/pattifunelas
+              </a>
+            </CardContent>
+          </Card>
+        </div>
+        <div className="mt-8">
+          <Button asChild size="lg" className="rounded-2xl">
+            <a href="mailto:hello@example.com"><Mail className="mr-2 h-5 w-5"/> Send me an email</a>
+          </Button>
+        </div>
+      </Section>
+
+      {/* Footer */}
+      <footer className="border-t py-8">
+        <div className="max-w-6xl mx-auto px-4 text-sm text-gray-500 flex flex-col md:flex-row items-center justify-between gap-3">
+          <div>© {new Date().getFullYear()} Patti Funelas. All rights reserved.</div>
+          <div className="flex items-center gap-6">
+            <a href="#about" className="hover:text-gray-700">About</a>
+            <a href="#skills" className="hover:text-gray-700">Skills</a>
+            <a href="#experience" className="hover:text-gray-700">Experience</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
